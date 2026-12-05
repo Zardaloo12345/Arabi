@@ -221,14 +221,23 @@
         .slide-text h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text); }
         .slide-text p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 1rem; line-height: 2.2; text-align: justify; }
         
-        /* --- استایل جدید برای مثال‌ها --- */
+        /* استیکرهای اصلی هر اسلاید */
+        .slide-sticker { 
+            font-size: 8rem; 
+            text-align: center; 
+            margin-top: 2rem;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+            animation: floatBook 3s ease-in-out infinite;
+        }
+
+        /* --- استایل مثال‌ها با استیکر --- */
         .example-box { 
             background: #f8fafc; 
             padding: 1.5rem; 
             border-radius: 16px; 
             border-right: 5px solid var(--primary); 
             margin-bottom: 1.5rem;
-            display: flex; /* برای قرار دادن عکس در کنار متن */
+            display: flex; 
             align-items: center;
             gap: 1.5rem;
             transition: transform 0.3s;
@@ -239,15 +248,11 @@
         .example-box .arabic-text { font-size: 1.6rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem; text-align: right; }
         .example-box .persian-text { font-size: 1rem; color: var(--text); text-align: right; }
         
-        /* استایل عکس‌های داخل مثال */
-        .example-img { 
-            width: 100px; 
-            height: 100px; 
-            border-radius: 12px; 
-            object-fit: cover; 
-            border: 3px solid white; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        /* استیکرهای داخل مثال */
+        .example-sticker { 
+            font-size: 4rem; 
             flex-shrink: 0;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
         }
 
         .slider-controls { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--bg); }
@@ -313,11 +318,10 @@
             .slider-controls { flex-direction: column; gap: 1rem; }
             .slider-controls .btn { width: 100%; }
             .slide-body { flex-direction: column; text-align: center; }
+            .slide-sticker { font-size: 6rem; margin: 1rem auto; }
             
-            /* تغییر مثال‌ها در موبایل */
             .example-box { flex-direction: column; text-align: center; gap: 0.5rem; }
             .example-box .arabic-text, .example-box .persian-text { text-align: center; }
-            .example-img { width: 80px; height: 80px; }
             
             .dialogue-box { width: 90%; font-size: 1.1rem; padding: 10px 20px; }
             #report-content { padding: 15px; }
@@ -431,7 +435,7 @@
                             <p>یادگیری این کلمات به شما کمک می‌کند تا بتوانید با دیگران ارتباط برقرار کنید، سوالات خود را مطرح کنید و به درک بهتری از متون عربی برسید. بدون این کلمات، پرسیدن سوال بسیار دشوار و پیچیده می‌شود و جمله‌های شما فقط حالت خبری خواهند داشت.</p>
                             <p>در این درس، ما با ۷ کلمه پرسشی پرکاربرد در زبان عربی آشنا می‌شویم که در مکالمات روزمره و کتاب درسی شما بسیار استفاده می‌شوند. این کلمات پایه و اساس پرسیدن سوال در زبان عربی هستند.</p>
                         </div>
-                        <img src="4.jpg" alt="کلاس درس" class="slide-image">
+                        <div class="slide-sticker">📚</div>
                     </div>
                 </div>
 
@@ -444,16 +448,16 @@
                             <p>از کلمات <strong>هَلْ</strong> و <strong>أَ</strong> برای پرسیدن سوالاتی استفاده می‌شود که پاسخ آن‌ها معمولاً «بله» (نَعَم) یا «نه» (لا) است. این کلمات در ابتدای جمله می‌آیند و جمله خبری را به پرسشی تبدیل می‌کنند. به این نوع سوالات، سوالات بسته می‌گویند.</p>
                             <p>تفاوت این دو: <strong>هَلْ</strong> فقط در جملات مثبت استفاده می‌شود (مثال: هَلْ هَذَا كِتَابٌ = آیا این کتاب است؟). اما <strong>أَ</strong> هم در جملات مثبت و هم در جملات منفی استفاده می‌شود (مثال: أَ لَمْ تَفْهَمْ؟ = آیا نفهمیدی؟). این تفاوت ظریف در گرامر عربی بسیار مهم است.</p>
                             
-                            <!-- مثال با عکس کتاب -->
+                            <!-- مثال با استیکر کتاب -->
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">هَلْ هَذَا كِتَابٌ؟</div>
                                     <div class="persian-text">آیا این یک کتاب است؟ (نَعَم، هَذَا كِتَابٌ / لا، هَذَا دَفْتَرٌ)</div>
                                 </div>
-                                <img src="2.jpg" class="example-img" alt="کتاب">
+                                <div class="example-sticker">📖</div>
                             </div>
                         </div>
-                        <img src="2.jpg" alt="کتاب" class="slide-image">
+                        <div class="slide-sticker">📖</div>
                     </div>
                 </div>
 
@@ -466,16 +470,16 @@
                             <p>از <strong>مَنْ</strong> برای پرسش درباره انسان (چه کسی) استفاده می‌شود. زمانی که می‌خواهیم بدانیم شخصی که می‌بینیم یا درباره‌اش صحبت می‌کنیم چه نامی دارد یا هویت او چیست، از این کلمه استفاده می‌کنیم. این کلمه جانشین اسم شخص غایب می‌شود.</p>
                             <p>همچنین از <strong>لِمَنْ</strong> برای پرسش درباره مالکیت (مال چه کسی) استفاده می‌شود. این کلمه ترکیبی از حرف جر «لِ» (برای/مالِ) و «مَنْ» است. در واقع می‌پرسیم که یک شیء به چه کسی تعلق دارد. این کلمه در مکالمات روزمره برای شناسایی صاحب وسایل بسیار کاربرد دارد.</p>
                             
-                            <!-- مثال با عکس مرد -->
+                            <!-- مثال با استیکر انسان -->
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">مَنْ هَذَا؟</div>
                                     <div class="persian-text">این چه کسی است؟</div>
                                 </div>
-                                <img src="1.jpg" class="example-img" alt="مرد">
+                                <div class="example-sticker">🙎‍♂️</div>
                             </div>
                         </div>
-                        <img src="1.jpg" alt="مرد" class="slide-image">
+                        <div class="slide-sticker">🙎‍♂️</div>
                     </div>
                 </div>
 
@@ -488,16 +492,16 @@
                             <p>از <strong>أَيْنَ</strong> برای پرسیدن درباره مکان یک شخص یا شیء استفاده می‌کنیم. این کلمه به ما کمک می‌کند تا موقعیت جغرافیایی یا جای دقیق چیزی را پیدا کنیم. وقتی چیزی را گم می‌کنیم یا دنبال کسی می‌گردیم، از این کلمه استفاده می‌کنیم.</p>
                             <p>ترکیب «مِنْ أَيْنَ» به معنای «از کجا» است و برای پرسیدن درباره مبدأ یا اصل یک شخص یا چیز استفاده می‌شود. (مثال: مِنْ أَيْنَ أَنْتَ؟ = تو اهل کجایی؟). این سوال برای آشنایی با افراد و فرهنگ‌های مختلف بسیار رایج است.</p>
                             
-                            <!-- مثال با عکس نقشه -->
+                            <!-- مثال با استیکر نقشه -->
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">أَيْنَ الْكِتَابُ؟</div>
                                     <div class="persian-text">کتاب کجاست؟ (پاسخ: عَلَى الْمِنْصَدَةِ = روی میز)</div>
                                 </div>
-                                <img src="8.jpg" class="example-img" alt="نقشه">
+                                <div class="example-sticker">🗺️</div>
                             </div>
                         </div>
-                        <img src="8.jpg" alt="نقشه" class="slide-image">
+                        <div class="slide-sticker">🗺️</div>
                     </div>
                 </div>
 
@@ -510,16 +514,16 @@
                             <p>از <strong>مَا</strong> و <strong>مَاذَا</strong> برای پرسش درباره اشیاء، مفاهیم و امور غیرانسانی استفاده می‌شود. زمانی که نمی‌دانیم یک شیء چیست یا چه کاری انجام می‌دهیم، از این کلمات استفاده می‌کنیم. این کلمات جانشین اسم اشیاء و مفاهیم می‌شوند.</p>
                             <p>کلمه «مَا» معمولاً برای پرسیدن درباره اشیاء و مفاهیم به کار می‌رود (مثال: مَا هَذَا؟ = این چیست؟). اما «مَاذَا» بیشتر برای پرسیدن درباره وقایع، اعمال یا چیزهایی که اتفاق می‌افتد استفاده می‌شود (مثال: مَاذَا تَكْتُبُ؟ = چه چیزی می‌نویسی؟).</p>
                             
-                            <!-- مثال با عکس ایموجی / اشیاء -->
+                            <!-- مثال با استیکر اشیاء / ایموجی -->
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">مَا هَذَا؟</div>
                                     <div class="persian-text">این چیست؟ (پاسخ: هَذَا قَلَمٌ = این یک خودکار است)</div>
                                 </div>
-                                <img src="images.jpg" class="example-img" alt="اشیاء">
+                                <div class="example-sticker">✏️</div>
                             </div>
                         </div>
-                        <img src="images.jpg" alt="ایموجی" class="slide-image">
+                        <div class="slide-sticker">✏️</div>
                     </div>
                 </div>
 
@@ -532,16 +536,16 @@
                             <p>از <strong>كَيْفَ</strong> برای پرسش درباره حالت، چگونگی و کیفیت یک چیز یا یک شخص استفاده می‌شود. مثلاً وقتی می‌خواهیم بدانیم حال کسی چطور است یا یک کار چگونه انجام می‌شود، از این کلمه استفاده می‌کنیم. این کلمه برای احوال‌پرسی و درک روش انجام کارها بسیار کاربردی است.</p>
                             <p>همچنین از <strong>كَمْ</strong> برای پرسش درباره تعداد و مقدار استفاده می‌شود. این کلمه برای شمارش و مقدار سنجی اشیاء، افراد یا حتی پول کاربرد دارد (مثال: كَمْ عَدَدُ الطُّلَّابِ؟ = تعداد دانش‌آموزان چند است؟).</p>
                             
-                            <!-- مثال با عکس آیکون ها -->
+                            <!-- مثال با استیکر حالت / سوال -->
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">كَيْفَ حَالُكَ؟</div>
                                     <div class="persian-text">حالت چطور است؟</div>
                                 </div>
-                                <img src="7.jpg" class="example-img" alt="آیکون‌ها">
+                                <div class="example-sticker">😊</div>
                             </div>
                         </div>
-                        <img src="7.jpg" alt="آیکون‌ها" class="slide-image">
+                        <div class="slide-sticker">😊</div>
                     </div>
                 </div>
 
@@ -633,13 +637,6 @@
         const introGuide = document.getElementById('introGuide');
         const introDialogue = document.getElementById('introDialogue');
 
-        // 0-3: نمایش ساختمان
-        // 3: باز شدن درها
-        // 4: زوم کردن روی در
-        // 5: آبی شدن آسمان و کلمات
-        // 6: ظاهر شدن راهنما و "با من بیا"
-        // 9: پایان انیمیشن
-
         setTimeout(() => { doors.classList.add('open'); }, 3000);
         setTimeout(() => { cameraZoom.style.transform = 'scale(2.5) translateY(-10px)'; }, 4000);
         setTimeout(() => {
@@ -695,48 +692,40 @@
             showSection(sectionId);
         }
 
-        // انیمیشن خداحافظی (طولانی‌تر و جلوی در)
         function playOutroAndGoToQuiz() {
             introScene.style.display = 'flex';
             introScene.classList.remove('fade-out');
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
             
-            // قرار دادن راهنما دقیقاً جلوی در ساختمان
+            // قرار دادن راهنما جلوی در
             introGuide.style.display = 'block';
             introGuide.style.left = '50%';
             introGuide.style.transform = 'translateX(-50%)';
-            introGuide.style.bottom = '30%'; // دقیقا ارتفاع در
+            introGuide.style.bottom = '30%'; 
             introGuide.classList.add('show', 'wave');
             
             introDialogue.style.top = '20%';
             introDialogue.style.bottom = 'auto';
             
-            // دیالوگ اول
             introDialogue.innerText = "آفرین! تو بخش یادگیری رو با موفقیت گذروندی...";
             introDialogue.classList.add('show');
             
-            // دیالوگ دوم (خداحافظی) بعد از 3 ثانیه
             setTimeout(() => {
                 introDialogue.innerText = "دیگه خودت می‌تونی سوالاتو جواب بدی......خداحافظ";
             }, 3000);
 
-            // محو شدن بعد از 7 ثانیه
             setTimeout(() => {
                 introScene.classList.add('fade-out');
                 setTimeout(() => {
                     introScene.style.display = 'none';
                     introGuide.classList.remove('wave');
-                    // ریست کردن مکان راهنما برای دفعات بعد
                     introGuide.style.transform = 'none';
                     startQuizActual();
                 }, 1500);
-            }, 7000); // کل انیمیشن 7+1.5 ثانیه
+            }, 7000);
         }
 
-        // =========================================
-        // کدهای اصلی
-        // =========================================
         function showSection(sectionId) {
             document.querySelectorAll('section').forEach(sec => sec.classList.remove('active-section'));
             document.getElementById(sectionId).classList.add('active-section');
@@ -844,9 +833,6 @@
             document.getElementById('final-score').innerText = score;
         }
 
-        // =========================================
-        // منطق نمایش و دانلود کارنامه
-        // =========================================
         function showReport() {
             const nameInput = document.getElementById('student-name').value.trim();
             if (!nameInput) {
@@ -948,4 +934,4 @@
         document.addEventListener('DOMContentLoaded', () => { updateControls(); });
     </script>
 </body>
-  </html>
+                                                </html>

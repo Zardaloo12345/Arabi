@@ -1,1 +1,951 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عربی هفتم | کلمات پرسشی</title>
+    
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --radius: 20px;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           انیمیشن‌ها
+           ========================================= */
+        .full-screen-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999; overflow: hidden; display: flex;
+            justify-content: center; align-items: center;
+            transition: opacity 1.5s ease, background-color 1.5s ease;
+        }
+
+        #intro-scene { background: #87CEEB; }
+        #intro-scene.blue-sky { background: #1e3a8a; }
+        
+        .sun { position: absolute; top: 10%; left: 10%; width: 100px; height: 100px; background: #fbbf24; border-radius: 50%; box-shadow: 0 0 50px #fbbf24; transition: opacity 1s; }
+        .ground { position: absolute; bottom: 0; width: 100%; height: 30%; background: #22c55e; transition: background-color 1s; }
+        #intro-scene.blue-sky .ground { background: #1e40af; }
+        #intro-scene.blue-sky .sun { opacity: 0; }
+        
+        .building {
+            position: absolute; bottom: 30%; width: 300px; height: 400px;
+            background: #cbd5e1; border: 5px solid #94a3b8; border-bottom: none;
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+            transition: all 1.5s ease;
+        }
+
+        .signboard {
+            position: absolute; top: 20px; width: 80%; background: #1e293b;
+            color: #fbbf24; padding: 15px; text-align: center; border-radius: 10px;
+            border: 3px solid #fbbf24; font-weight: bold; font-size: 1.2rem;
+            opacity: 0; animation: fadeInSign 1s ease 1s forwards;
+        }
+        @keyframes fadeInSign { to { opacity: 1; } }
+
+        .doors {
+            position: absolute; bottom: 0; width: 120px; height: 180px;
+            display: flex; perspective: 800px;
+        }
+        .door-left, .door-right {
+            width: 50%; height: 100%; background: #78350f; border: 3px solid #451a03;
+            transition: transform 1.5s ease-in-out; transform-origin: left;
+        }
+        .door-right { transform-origin: right; }
+        .doors.open .door-left { transform: rotateY(-110deg); }
+        .doors.open .door-right { transform: rotateY(110deg); }
+
+        .camera-zoom {
+            width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+            transition: transform 4s ease-in-out;
+        }
+
+        .floating-word {
+            position: absolute; color: rgba(255, 255, 255, 0.7);
+            font-size: 3rem; font-weight: bold; direction: rtl;
+            text-shadow: 0 0 20px rgba(255,255,255,0.4);
+            opacity: 0; pointer-events: none;
+        }
+        .show-words .floating-word {
+            animation: floatWord 6s ease-in-out infinite, fadeInWord 1s ease forwards;
+        }
+        @keyframes floatWord {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        @keyframes fadeInWord { to { opacity: 1; } }
+
+        /* راهنما (آدمک) */
+        .guide-character {
+            position: absolute; bottom: 25%; left: 20%; width: 100px; height: 200px;
+            opacity: 0; transition: opacity 1s ease, left 0.5s ease, bottom 0.5s ease;
+            z-index: 500;
+        }
+        .guide-character.show { opacity: 1; }
+        .guide-character.wave .arm-right { animation: waveHand 0.5s ease-in-out infinite alternate; }
+
+        .guide-head { width: 50px; height: 50px; background: #fcd34d; border-radius: 50%; margin: 0 auto; position: relative; }
+        .guide-body { width: 60px; height: 80px; background: #6366f1; border-radius: 10px; margin: 0 auto; }
+        .guide-legs { display: flex; justify-content: space-between; width: 50px; margin: 0 auto; }
+        .guide-leg { width: 15px; height: 50px; background: #1e293b; border-radius: 5px; }
+        .guide-arm { position: absolute; top: 60px; width: 15px; height: 60px; background: #6366f1; border-radius: 5px; transform-origin: top; }
+        .arm-left { left: -5px; transform: rotate(20deg); }
+        .arm-right { right: -5px; transform: rotate(-20deg); }
+        @keyframes waveHand { 0% { transform: rotate(-20deg); } 100% { transform: rotate(-80deg); } }
+
+        /* حباب دیالوگ */
+        .dialogue-box {
+            position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+            background: white; padding: 15px 25px; border-radius: 15px;
+            font-size: 1.3rem; font-weight: bold; color: #1e293b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0; pointer-events: none; transition: opacity 0.5s ease, bottom 0.5s ease;
+            border: 3px solid #6366f1; text-align: center; min-width: 250px;
+            z-index: 600;
+        }
+        .dialogue-box::after {
+            content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+            border-width: 15px 15px 0; border-style: solid; border-color: white transparent transparent transparent;
+        }
+        .dialogue-box.show { opacity: 1; }
+
+        .skip-btn {
+            position: absolute; bottom: 20px; right: 20px;
+            background: rgba(0,0,0,0.5); color: white; padding: 10px 20px;
+            border: none; border-radius: 8px; cursor: pointer; font-family: 'Vazirmatn'; z-index: 10000;
+        }
+
+        .fade-out { opacity: 0 !important; pointer-events: none; }
+
+        /* =========================================
+           استایل‌های اصلی
+           ========================================= */
+        nav {
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+            padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        .logo-icon { font-size: 1.8rem; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light); font-weight: 500;
+            transition: all 0.3s ease; cursor: pointer; padding: 0.5rem 1rem; border-radius: 8px;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); background: #eef2ff; }
+
+        main { flex: 1; }
+
+        section {
+            display: none; padding: 3rem 2rem; max-width: 1000px; margin: 0 auto;
+            animation: fadeIn 0.5s ease; position: relative;
+        }
+        section.active-section { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero-banner {
+            position: relative; border-radius: 24px; overflow: hidden;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(236, 72, 153, 0.75)), url('4.jpg');
+            background-size: cover; background-position: center;
+            padding: 4rem 2rem; text-align: center; color: white;
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.4); margin-bottom: 3rem;
+        }
+        .hero-banner h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        .hero-banner p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        .hero-banner .school-name {
+            display: inline-block; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(4px);
+            padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            margin-bottom: 2rem; border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        .topic-card { background: var(--card-bg); padding: 2rem 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; border: 2px solid transparent; position: relative; overflow: hidden; }
+        .topic-icon { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; background: #eef2ff; width: 70px; height: 70px; line-height: 70px; border-radius: 50%; color: var(--primary); }
+        .topic-card.active-topic { border-color: var(--primary); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .topic-card.active-topic:hover { transform: translateY(-8px); box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.2); }
+        .topic-card.disabled-topic { background: #f8fafc; cursor: not-allowed; opacity: 0.6; }
+        .topic-badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; margin-top: 1rem; }
+        .badge-active { background: #e0e7ff; color: var(--primary-dark); }
+        .badge-disabled { background: #e2e8f0; color: var(--text-light); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            background: var(--primary); color: white; padding: 0.8rem 2rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600; transition: all 0.3s ease; border: none;
+            cursor: pointer; font-family: 'Vazirmatn', sans-serif; font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); box-shadow: none; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+        .btn-success:hover { background: #059669; }
+
+        .slider-container { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 2.5rem; position: relative; }
+        .slide { display: none; animation: slideIn 0.5s ease forwards; }
+        .slide.active-slide { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px dashed #e2e8f0; }
+        .slide-header h2 { color: var(--primary); font-size: 1.8rem; display: flex; align-items: center; gap: 10px; }
+        .slide-counter { background: #eef2ff; color: var(--primary-dark); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700; }
+        
+        .slide-body { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+        .slide-text { flex: 1; min-width: 250px; }
+        .slide-text h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text); }
+        .slide-text p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 1rem; line-height: 2.2; text-align: justify; }
+        
+        /* --- استایل جدید برای مثال‌ها --- */
+        .example-box { 
+            background: #f8fafc; 
+            padding: 1.5rem; 
+            border-radius: 16px; 
+            border-right: 5px solid var(--primary); 
+            margin-bottom: 1.5rem;
+            display: flex; /* برای قرار دادن عکس در کنار متن */
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .example-box:hover { transform: scale(1.02); }
+        
+        .example-text { flex: 1; }
+        .example-box .arabic-text { font-size: 1.6rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem; text-align: right; }
+        .example-box .persian-text { font-size: 1rem; color: var(--text); text-align: right; }
+        
+        /* استایل عکس‌های داخل مثال */
+        .example-img { 
+            width: 100px; 
+            height: 100px; 
+            border-radius: 12px; 
+            object-fit: cover; 
+            border: 3px solid white; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .slider-controls { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--bg); }
+
+        .quiz-container, .result-container { background: var(--card-bg); padding: 3rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; }
+        .result-container { display: none; text-align: center; }
+        .quiz-header { display: flex; justify-content: space-between; margin-bottom: 2rem; border-bottom: 2px solid var(--bg); padding-bottom: 1rem; }
+        .option { display: block; width: 100%; padding: 1.2rem; margin-bottom: 1rem; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; background: white; text-align: right; font-family: inherit; font-size: 1.1rem; transition: all 0.2s; color: var(--text); }
+        .option:hover { border-color: var(--primary); background: #f8fafc; }
+        .option.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
+        .option.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+        
+        .input-group { margin-bottom: 1.5rem; text-align: right; }
+        .input-group input { width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 16px; font-family: inherit; font-size: 1.1rem; outline: none; transition: border-color 0.3s; }
+        .input-group input:focus { border-color: var(--primary); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content { background: white; padding: 3rem; border-radius: 24px; text-align: center; max-width: 400px; width: 90%; transform: scale(0.9); transition: transform 0.3s; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        .modal-overlay.show .modal-content { transform: scale(1); }
+        .modal-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .modal-content h2 { color: var(--success); margin-bottom: 1rem; font-size: 1.8rem; }
+
+        /* =========================================
+           بخش پیش‌نمایش کارنامه
+           ========================================= */
+        #pdf-preview-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.95); z-index: 2000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; }
+        #pdf-preview-modal.show { display: flex; }
+        .pdf-preview-content { background: white; width: 100%; max-width: 800px; height: 90vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .pdf-preview-header { padding: 1rem 1.5rem; background: var(--primary); color: white; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .pdf-preview-body { flex: 1; width: 100%; padding: 1.5rem; overflow-y: auto; background: #f8fafc; display: flex; justify-content: center; }
+        
+        #report-content { background: white; width: 100%; max-width: 650px; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); height: fit-content; direction: rtl; font-family: 'Vazirmatn', sans-serif; }
+        .pdf-preview-footer { padding: 1rem; background: white; text-align: center; border-top: 1px solid #e2e8f0; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .close-btn { background: rgba(255,255,255,0.2); border: none; color: white; font-size: 1.2rem; cursor: pointer; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: background 0.3s; }
+        .close-btn:hover { background: rgba(255,255,255,0.4); }
+
+        .pdf-header { text-align: center; margin-bottom: 20px; border-bottom: 3px solid var(--primary); padding-bottom: 15px; }
+        .pdf-header h1 { color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+        .pdf-info { display: flex; justify-content: space-between; margin-bottom: 20px; background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .pdf-table th, .pdf-table td { border: 1px solid #e2e8f0; padding: 10px; text-align: center; }
+        .pdf-table th { background: var(--primary); color: white; font-weight: 600; }
+        .pdf-motivation { background: #eef2ff; padding: 15px; border-radius: 12px; text-align: center; color: var(--primary-dark); font-weight: 700; font-size: 16px; margin-bottom: 20px; border-right: 5px solid var(--primary); line-height: 1.8; }
+        .pdf-footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-light); border-top: 2px dashed #e2e8f0; padding-top: 15px; }
+
+        footer { background: white; text-align: center; padding: 2rem; border-top: 1px solid #e2e8f0; margin-top: auto; }
+        footer p { font-size: 0.95rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        footer p strong { color: var(--primary); font-size: 1.1rem; }
+
+        .music-player { position: fixed; bottom: 20px; left: 20px; z-index: 999; background: white; border-radius: 50%; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); cursor: pointer; border: 2px solid var(--primary); transition: all 0.3s ease; }
+        .music-player:hover { transform: scale(1.1); }
+        .music-player.playing { animation: pulseMusic 2s infinite; }
+        @keyframes pulseMusic { 0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); } 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); } }
+
+        @media (max-width: 768px) {
+            .hero-banner { padding: 3rem 1rem; }
+            .hero-banner h1 { font-size: 2rem; }
+            nav { flex-direction: column; gap: 1rem; padding: 1rem; }
+            section { padding: 2rem 1rem; }
+            .topics-grid { grid-template-columns: 1fr; }
+            .slider-container, .quiz-container, .result-container { padding: 1.5rem; }
+            .slider-controls { flex-direction: column; gap: 1rem; }
+            .slider-controls .btn { width: 100%; }
+            .slide-body { flex-direction: column; text-align: center; }
+            
+            /* تغییر مثال‌ها در موبایل */
+            .example-box { flex-direction: column; text-align: center; gap: 0.5rem; }
+            .example-box .arabic-text, .example-box .persian-text { text-align: center; }
+            .example-img { width: 80px; height: 80px; }
+            
+            .dialogue-box { width: 90%; font-size: 1.1rem; padding: 10px 20px; }
+            #report-content { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- صحنه انیمیشن اول -->
+    <div id="intro-scene" class="full-screen-overlay">
+        <div class="sun"></div>
+        <div class="ground"></div>
+        
+        <div class="floating-word" style="top: 10%; left: 15%; animation-delay: 0s;">أَيْنَ</div>
+        <div class="floating-word" style="top: 25%; right: 20%; animation-delay: 1s;">مَنْ</div>
+        <div class="floating-word" style="top: 60%; left: 10%; animation-delay: 2s;">مَا</div>
+        <div class="floating-word" style="top: 75%; right: 15%; animation-delay: 0.5s;">كَيْفَ</div>
+        <div class="floating-word" style="top: 40%; left: 40%; animation-delay: 1.5s;">هَلْ</div>
+
+        <div class="camera-zoom" id="cameraZoom">
+            <div class="building">
+                <div class="signboard">به دنیای عربی هفتم خوش آمدید</div>
+                <div class="doors" id="buildingDoors">
+                    <div class="door-left"></div>
+                    <div class="door-right"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-character" id="introGuide">
+            <div class="guide-head"></div>
+            <div class="guide-body"></div>
+            <div class="guide-arm arm-left"></div>
+            <div class="guide-arm arm-right"></div>
+            <div class="guide-legs">
+                <div class="guide-leg"></div>
+                <div class="guide-leg"></div>
+            </div>
+        </div>
+
+        <div class="dialogue-box" id="introDialogue"></div>
+        <button class="skip-btn" onclick="skipIntro()">رد کردن انیمیشن ⏭</button>
+    </div>
+
+    <!-- پخش موسیقی -->
+    <div class="music-player" id="musicBtn" onclick="toggleMusic()" title="پخش موسیقی">
+        <span id="musicIcon" style="font-size: 1.5rem;">🎵</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="SONG.MP3" type="audio/mpeg">
+    </audio>
+
+    <nav>
+        <div class="logo"><span class="logo-icon">🎓</span> عربی هفتم</div>
+        <div class="nav-links">
+            <a onclick="guideNavigation('home')" class="active" id="nav-home">صفحه اصلی</a>
+            <a onclick="guideNavigation('learn')" id="nav-learn">یادگیری</a>
+            <a onclick="guideNavigation('quiz')" id="nav-quiz">آزمون</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="active-section">
+            <div class="hero-banner">
+                <div class="school-name">مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</div>
+                <h1>به دنیای عربی هفتم خوش آمدید</h1>
+                <p>یادگیری کلمات پرسشی با روشی نوین، تعاملی و جذاب</p>
+                <button class="btn" onclick="guideNavigation('learn')" style="background: white; color: var(--primary); margin-top: 1rem; font-size: 1.1rem;">شروع یادگیری 🚀</button>
+            </div>
+            
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text);">مباحث درسی</h2>
+            <div class="topics-grid">
+                <div class="topic-card active-topic" onclick="guideNavigation('learn')">
+                    <div class="topic-icon">❓</div>
+                    <h3>کلمات پرسشی</h3>
+                    <p>آموزش، مثال و آزمون تعاملی</p>
+                    <span class="topic-badge badge-active">فعال</span>
+                </div>
+                <div class="topic-card disabled-topic">
+                    <div class="topic-icon">👤</div>
+                    <h3>ضمایر منفصل</h3>
+                    <p>به‌زودی...</p>
+                    <span class="topic-badge badge-disabled">غیرفعال</span>
+                </div>
+                <div class="topic-card disabled-topic">
+                    <div class="topic-icon">⏳</div>
+                    <h3>فعل ماضی</h3>
+                    <p>به‌زودی...</p>
+                    <span class="topic-badge badge-disabled">غیرفعال</span>
+                </div>
+                <div class="topic-card disabled-topic">
+                    <div class="topic-icon">🎨</div>
+                    <h3>اعداد و رنگ‌ها</h3>
+                    <p>به‌زودی...</p>
+                    <span class="topic-badge badge-disabled">غیرفعال</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="learn">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem; color: var(--text);">یادگیری کلمات پرسشی</h2>
+            <div class="slider-container">
+                
+                <!-- اسلاید 1 -->
+                <div class="slide active-slide">
+                    <div class="slide-header"><h2>مقدمه</h2><span class="slide-counter">۱ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>کلمات پرسشی (أدوات الاستفهام) چیست؟</h3>
+                            <p>کلمات پرسشی، کلمات کلیدی هستند که برای پرسیدن سوال از آن‌ها استفاده می‌کنیم. در زبان عربی، این کلمات معمولاً در ابتدای جمله قرار می‌گیرند تا به ما در درک بهتر افراد، مکان‌ها و اشیاء کمک کنند. در واقع، کلمات پرسشی کلید ورود به گفتگو و ارتباط هستند.</p>
+                            <p>یادگیری این کلمات به شما کمک می‌کند تا بتوانید با دیگران ارتباط برقرار کنید، سوالات خود را مطرح کنید و به درک بهتری از متون عربی برسید. بدون این کلمات، پرسیدن سوال بسیار دشوار و پیچیده می‌شود و جمله‌های شما فقط حالت خبری خواهند داشت.</p>
+                            <p>در این درس، ما با ۷ کلمه پرسشی پرکاربرد در زبان عربی آشنا می‌شویم که در مکالمات روزمره و کتاب درسی شما بسیار استفاده می‌شوند. این کلمات پایه و اساس پرسیدن سوال در زبان عربی هستند.</p>
+                        </div>
+                        <img src="4.jpg" alt="کلاس درس" class="slide-image">
+                    </div>
+                </div>
+
+                <!-- اسلاید 2 -->
+                <div class="slide">
+                    <div class="slide-header"><h2>هَل / أَ</h2><span class="slide-counter">۲ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>آیا (سوال بله / خیر)</h3>
+                            <p>از کلمات <strong>هَلْ</strong> و <strong>أَ</strong> برای پرسیدن سوالاتی استفاده می‌شود که پاسخ آن‌ها معمولاً «بله» (نَعَم) یا «نه» (لا) است. این کلمات در ابتدای جمله می‌آیند و جمله خبری را به پرسشی تبدیل می‌کنند. به این نوع سوالات، سوالات بسته می‌گویند.</p>
+                            <p>تفاوت این دو: <strong>هَلْ</strong> فقط در جملات مثبت استفاده می‌شود (مثال: هَلْ هَذَا كِتَابٌ = آیا این کتاب است؟). اما <strong>أَ</strong> هم در جملات مثبت و هم در جملات منفی استفاده می‌شود (مثال: أَ لَمْ تَفْهَمْ؟ = آیا نفهمیدی؟). این تفاوت ظریف در گرامر عربی بسیار مهم است.</p>
+                            
+                            <!-- مثال با عکس کتاب -->
+                            <div class="example-box">
+                                <div class="example-text">
+                                    <div class="arabic-text">هَلْ هَذَا كِتَابٌ؟</div>
+                                    <div class="persian-text">آیا این یک کتاب است؟ (نَعَم، هَذَا كِتَابٌ / لا، هَذَا دَفْتَرٌ)</div>
+                                </div>
+                                <img src="2.jpg" class="example-img" alt="کتاب">
+                            </div>
+                        </div>
+                        <img src="2.jpg" alt="کتاب" class="slide-image">
+                    </div>
+                </div>
+
+                <!-- اسلاید 3 -->
+                <div class="slide">
+                    <div class="slide-header"><h2>مَنْ / لِمَنْ</h2><span class="slide-counter">۳ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>چه کسی / مال چه کسی</h3>
+                            <p>از <strong>مَنْ</strong> برای پرسش درباره انسان (چه کسی) استفاده می‌شود. زمانی که می‌خواهیم بدانیم شخصی که می‌بینیم یا درباره‌اش صحبت می‌کنیم چه نامی دارد یا هویت او چیست، از این کلمه استفاده می‌کنیم. این کلمه جانشین اسم شخص غایب می‌شود.</p>
+                            <p>همچنین از <strong>لِمَنْ</strong> برای پرسش درباره مالکیت (مال چه کسی) استفاده می‌شود. این کلمه ترکیبی از حرف جر «لِ» (برای/مالِ) و «مَنْ» است. در واقع می‌پرسیم که یک شیء به چه کسی تعلق دارد. این کلمه در مکالمات روزمره برای شناسایی صاحب وسایل بسیار کاربرد دارد.</p>
+                            
+                            <!-- مثال با عکس مرد -->
+                            <div class="example-box">
+                                <div class="example-text">
+                                    <div class="arabic-text">مَنْ هَذَا؟</div>
+                                    <div class="persian-text">این چه کسی است؟</div>
+                                </div>
+                                <img src="1.jpg" class="example-img" alt="مرد">
+                            </div>
+                        </div>
+                        <img src="1.jpg" alt="مرد" class="slide-image">
+                    </div>
+                </div>
+
+                <!-- اسلاید 4 -->
+                <div class="slide">
+                    <div class="slide-header"><h2>أَيْنَ</h2><span class="slide-counter">۴ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>کجا (پرسش درباره مکان)</h3>
+                            <p>از <strong>أَيْنَ</strong> برای پرسیدن درباره مکان یک شخص یا شیء استفاده می‌کنیم. این کلمه به ما کمک می‌کند تا موقعیت جغرافیایی یا جای دقیق چیزی را پیدا کنیم. وقتی چیزی را گم می‌کنیم یا دنبال کسی می‌گردیم، از این کلمه استفاده می‌کنیم.</p>
+                            <p>ترکیب «مِنْ أَيْنَ» به معنای «از کجا» است و برای پرسیدن درباره مبدأ یا اصل یک شخص یا چیز استفاده می‌شود. (مثال: مِنْ أَيْنَ أَنْتَ؟ = تو اهل کجایی؟). این سوال برای آشنایی با افراد و فرهنگ‌های مختلف بسیار رایج است.</p>
+                            
+                            <!-- مثال با عکس نقشه -->
+                            <div class="example-box">
+                                <div class="example-text">
+                                    <div class="arabic-text">أَيْنَ الْكِتَابُ؟</div>
+                                    <div class="persian-text">کتاب کجاست؟ (پاسخ: عَلَى الْمِنْصَدَةِ = روی میز)</div>
+                                </div>
+                                <img src="8.jpg" class="example-img" alt="نقشه">
+                            </div>
+                        </div>
+                        <img src="8.jpg" alt="نقشه" class="slide-image">
+                    </div>
+                </div>
+
+                <!-- اسلاید 5 -->
+                <div class="slide">
+                    <div class="slide-header"><h2>مَا / مَاذَا</h2><span class="slide-counter">۵ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>چه / چیست</h3>
+                            <p>از <strong>مَا</strong> و <strong>مَاذَا</strong> برای پرسش درباره اشیاء، مفاهیم و امور غیرانسانی استفاده می‌شود. زمانی که نمی‌دانیم یک شیء چیست یا چه کاری انجام می‌دهیم، از این کلمات استفاده می‌کنیم. این کلمات جانشین اسم اشیاء و مفاهیم می‌شوند.</p>
+                            <p>کلمه «مَا» معمولاً برای پرسیدن درباره اشیاء و مفاهیم به کار می‌رود (مثال: مَا هَذَا؟ = این چیست؟). اما «مَاذَا» بیشتر برای پرسیدن درباره وقایع، اعمال یا چیزهایی که اتفاق می‌افتد استفاده می‌شود (مثال: مَاذَا تَكْتُبُ؟ = چه چیزی می‌نویسی؟).</p>
+                            
+                            <!-- مثال با عکس ایموجی / اشیاء -->
+                            <div class="example-box">
+                                <div class="example-text">
+                                    <div class="arabic-text">مَا هَذَا؟</div>
+                                    <div class="persian-text">این چیست؟ (پاسخ: هَذَا قَلَمٌ = این یک خودکار است)</div>
+                                </div>
+                                <img src="images.jpg" class="example-img" alt="اشیاء">
+                            </div>
+                        </div>
+                        <img src="images.jpg" alt="ایموجی" class="slide-image">
+                    </div>
+                </div>
+
+                <!-- اسلاید 6 -->
+                <div class="slide">
+                    <div class="slide-header"><h2>كَيْفَ / كَمْ</h2><span class="slide-counter">۶ از ۶</span></div>
+                    <div class="slide-body">
+                        <div class="slide-text">
+                            <h3>چطور / چند</h3>
+                            <p>از <strong>كَيْفَ</strong> برای پرسش درباره حالت، چگونگی و کیفیت یک چیز یا یک شخص استفاده می‌شود. مثلاً وقتی می‌خواهیم بدانیم حال کسی چطور است یا یک کار چگونه انجام می‌شود، از این کلمه استفاده می‌کنیم. این کلمه برای احوال‌پرسی و درک روش انجام کارها بسیار کاربردی است.</p>
+                            <p>همچنین از <strong>كَمْ</strong> برای پرسش درباره تعداد و مقدار استفاده می‌شود. این کلمه برای شمارش و مقدار سنجی اشیاء، افراد یا حتی پول کاربرد دارد (مثال: كَمْ عَدَدُ الطُّلَّابِ؟ = تعداد دانش‌آموزان چند است؟).</p>
+                            
+                            <!-- مثال با عکس آیکون ها -->
+                            <div class="example-box">
+                                <div class="example-text">
+                                    <div class="arabic-text">كَيْفَ حَالُكَ؟</div>
+                                    <div class="persian-text">حالت چطور است؟</div>
+                                </div>
+                                <img src="7.jpg" class="example-img" alt="آیکون‌ها">
+                            </div>
+                        </div>
+                        <img src="7.jpg" alt="آیکون‌ها" class="slide-image">
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="btn btn-outline" id="prevBtn" onclick="changeSlide(-1)" style="opacity: 0.5; pointer-events: none;">⬅️ قبلی</button>
+                    <button class="btn" id="nextBtn" onclick="changeSlide(1)">بعدی ➡️</button>
+                    <button class="btn btn-success" id="goToQuizBtn" onclick="playOutroAndGoToQuiz()" style="display: none;">رفتن به آزمون 🚀</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem; color: var(--text);">آزمون تعاملی</h2>
+            <div class="quiz-container" id="quiz-container"></div>
+
+            <div class="result-container" id="result-container">
+                <h2>🎉 آزمون تمام شد!</h2>
+                <p style="margin-bottom: 1.5rem;">امتیاز شما: <strong id="final-score" style="font-size: 1.5rem; color: var(--primary);">0</strong> از 10</p>
+                <div class="input-group">
+                    <label>نام و نام خانوادگی:</label>
+                    <input type="text" id="student-name" placeholder="مثلاً: علی محمدی">
+                </div>
+                <button class="btn" onclick="showReport()">مشاهده کارنامه 📄</button>
+                <button class="btn btn-outline" style="margin-top: 1rem;" onclick="startQuizActual()">آزمون مجدد 🔄</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</strong></p>
+        <p>طراح سایت: عرفان ریاحی | دبیر: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
+    </footer>
+
+    <div class="modal-overlay" id="correctModal">
+        <div class="modal-content">
+            <div class="modal-icon">🌟</div>
+            <h2>درست گفتی!</h2>
+            <p id="motivation-text" style="margin-bottom: 2rem; font-size: 1.1rem; color: var(--text-light);"></p>
+            <button class="btn btn-success" onclick="closeModalAndNext()">ادامه ➡️</button>
+        </div>
+    </div>
+
+    <!-- پیش‌نمایش کارنامه -->
+    <div id="pdf-preview-modal">
+        <div class="pdf-preview-content">
+            <div class="pdf-preview-header">
+                <span>پیش‌نمایش کارنامه</span>
+                <button class="close-btn" onclick="closePDFPreview()">✖</button>
+            </div>
+            <div class="pdf-preview-body">
+                <div id="report-content">
+                    <div class="pdf-header">
+                        <h1>کارنامه آزمون عربی هفتم</h1>
+                        <h2>سامانه آموزشی کلمات پرسشی</h2>
+                    </div>
+                    <div class="pdf-info">
+                        <div>نام دانش‌آموز: <span id="pdf-name" style="color: var(--primary);"></span></div>
+                        <div>تاریخ: <span id="pdf-date"></span></div>
+                    </div>
+                    <table class="pdf-table">
+                        <thead>
+                            <tr><th>تعداد کل سوالات</th><th>پاسخ‌های صحیح</th><th>پاسخ‌های غلط</th><th>درصد موفقیت</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>10</td><td id="pdf-correct" style="color: var(--success); font-weight: bold;"></td><td id="pdf-wrong" style="color: var(--danger); font-weight: bold;"></td><td id="pdf-percentage" style="font-weight: bold;"></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="pdf-motivation" id="pdf-motivation-text"></div>
+                    <div class="pdf-footer">
+                        <p><strong>مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</strong></p>
+                        <p>طراح سایت: عرفان ریاحی | دبیر: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pdf-preview-footer">
+                <button class="btn btn-success" onclick="downloadPDF()">دانلود فایل PDF 📥</button>
+                <button class="btn" onclick="shareLink()" style="background: #6366f1;">کپی متن کارنامه 🔗</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // منطق انیمیشن‌ها (با خداحافظی طولانی‌تر)
+        // =========================================
+        const introScene = document.getElementById('intro-scene');
+        const doors = document.getElementById('buildingDoors');
+        const cameraZoom = document.getElementById('cameraZoom');
+        const introGuide = document.getElementById('introGuide');
+        const introDialogue = document.getElementById('introDialogue');
+
+        // 0-3: نمایش ساختمان
+        // 3: باز شدن درها
+        // 4: زوم کردن روی در
+        // 5: آبی شدن آسمان و کلمات
+        // 6: ظاهر شدن راهنما و "با من بیا"
+        // 9: پایان انیمیشن
+
+        setTimeout(() => { doors.classList.add('open'); }, 3000);
+        setTimeout(() => { cameraZoom.style.transform = 'scale(2.5) translateY(-10px)'; }, 4000);
+        setTimeout(() => {
+            introScene.classList.add('blue-sky');
+            introScene.classList.add('show-words');
+            setTimeout(() => {
+                introGuide.classList.add('show');
+                introDialogue.innerText = "با من بیا...";
+                introDialogue.style.top = 'auto';
+                introDialogue.style.bottom = '60%';
+                introDialogue.classList.add('show');
+            }, 1000);
+        }, 5000);
+
+        setTimeout(() => {
+            introScene.classList.add('fade-out');
+            setTimeout(() => { introScene.style.display = 'none'; showSection('home'); }, 1000);
+        }, 9000);
+
+        function skipIntro() {
+            introScene.style.display = 'none';
+            showSection('home');
+        }
+
+        function guideNavigation(sectionId) {
+            const texts = {
+                'home': "اینجا صفحه اصلیه! می‌تونی مباحث رو انتخاب کنی.",
+                'learn': "این بخش یادگیریه! کلمات پرسشی رو با مثال یاد بگیر.",
+                'quiz': "اینجا آزمونه! آماده‌ای؟"
+            };
+
+            if (sectionId === 'quiz') {
+                playOutroAndGoToQuiz();
+                return;
+            }
+
+            introGuide.style.display = 'block';
+            introGuide.style.left = '10%';
+            introGuide.style.bottom = '10%';
+            introGuide.classList.add('show');
+            
+            introDialogue.innerText = texts[sectionId];
+            introDialogue.style.top = 'auto';
+            introDialogue.style.bottom = '30%'; 
+            introDialogue.classList.add('show');
+
+            setTimeout(() => {
+                introGuide.classList.remove('show');
+                introDialogue.classList.remove('show');
+                setTimeout(() => { introGuide.style.display = 'none'; }, 500);
+            }, 3000);
+
+            showSection(sectionId);
+        }
+
+        // انیمیشن خداحافظی (طولانی‌تر و جلوی در)
+        function playOutroAndGoToQuiz() {
+            introScene.style.display = 'flex';
+            introScene.classList.remove('fade-out');
+            introScene.classList.add('blue-sky');
+            introScene.classList.add('show-words');
+            
+            // قرار دادن راهنما دقیقاً جلوی در ساختمان
+            introGuide.style.display = 'block';
+            introGuide.style.left = '50%';
+            introGuide.style.transform = 'translateX(-50%)';
+            introGuide.style.bottom = '30%'; // دقیقا ارتفاع در
+            introGuide.classList.add('show', 'wave');
+            
+            introDialogue.style.top = '20%';
+            introDialogue.style.bottom = 'auto';
+            
+            // دیالوگ اول
+            introDialogue.innerText = "آفرین! تو بخش یادگیری رو با موفقیت گذروندی...";
+            introDialogue.classList.add('show');
+            
+            // دیالوگ دوم (خداحافظی) بعد از 3 ثانیه
+            setTimeout(() => {
+                introDialogue.innerText = "دیگه خودت می‌تونی سوالاتو جواب بدی......خداحافظ";
+            }, 3000);
+
+            // محو شدن بعد از 7 ثانیه
+            setTimeout(() => {
+                introScene.classList.add('fade-out');
+                setTimeout(() => {
+                    introScene.style.display = 'none';
+                    introGuide.classList.remove('wave');
+                    // ریست کردن مکان راهنما برای دفعات بعد
+                    introGuide.style.transform = 'none';
+                    startQuizActual();
+                }, 1500);
+            }, 7000); // کل انیمیشن 7+1.5 ثانیه
+        }
+
+        // =========================================
+        // کدهای اصلی
+        // =========================================
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active-section'));
+            document.getElementById(sectionId).classList.add('active-section');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            if(document.getElementById('nav-' + sectionId)) document.getElementById('nav-' + sectionId).classList.add('active');
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active-slide');
+            currentSlide += direction;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            if (currentSlide < 0) currentSlide = 0;
+            slides[currentSlide].classList.add('active-slide');
+            updateControls();
+        }
+
+        function updateControls() {
+            document.getElementById('prevBtn').style.opacity = currentSlide === 0 ? '0.5' : '1';
+            document.getElementById('prevBtn').style.pointerEvents = currentSlide === 0 ? 'none' : 'auto';
+            if (currentSlide === slides.length - 1) {
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('goToQuizBtn').style.display = 'inline-flex';
+            } else {
+                document.getElementById('nextBtn').style.display = 'inline-flex';
+                document.getElementById('goToQuizBtn').style.display = 'none';
+            }
+        }
+
+        const quizData = [
+            { question: "معنی کلمه «أَيْنَ» چیست؟", options: ["چه کسی", "کجا", "چطور", "آیا"], answer: 1 },
+            { question: "کدام کلمه به معنای «آیا» است؟", options: ["مَنْ", "مَا", "هَلْ", "كَمْ"], answer: 2 },
+            { question: "«كَيْفَ حَالُكَ؟» یعنی چه؟", options: ["اسمت چیست؟", "کجایی؟", "حالت چطور است؟", "چند سالت است؟"], answer: 2 },
+            { question: "برای پرسیدن «چه کسی» از کدام کلمه استفاده می‌کنیم؟", options: ["مَنْ", "مَا", "أَيْنَ", "لِمَنْ"], answer: 0 },
+            { question: "معنی «لِمَنْ» چیست؟", options: ["مال چه کسی", "از کجا", "چند", "چه چیزی"], answer: 0 },
+            { question: "کدام کلمه برای پرسش درباره تعداد استفاده می‌شود؟", options: ["كَيْفَ", "مَا", "كَمْ", "أَيْنَ"], answer: 2 },
+            { question: "«مَا هَذَا؟» ترجمه صحیح کدام است؟", options: ["چه کسی", "کجا", "چیست", "مال چه کسی"], answer: 2 },
+            { question: "کدام کلمه به معنای «چطور» است؟", options: ["كَيْفَ", "أَيْنَ", "مَنْ", "هَلْ"], answer: 0 },
+            { question: "«مَنْ هَذَا؟» یعنی چه؟", options: ["چیست؟", "چه کسی است؟", "کجاست؟", "آیا این است؟"], answer: 1 },
+            { question: "کدام کلمه برای سوال بله/خیر استفاده می‌شود؟", options: ["مَنْ", "مَا", "أَيْنَ", "هَلْ"], answer: 3 }
+        ];
+
+        const motivations = ["عالی بود! عالی پیش می‌ری.", "آفرین! هر قدم به موفقیت نزدیک‌تری.", "درسته! عربی خیلی راحته، نه؟", "باریکلا! ادامه بده.", "دقیقاً درست!", "کارت درسته!"];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuizActual() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('result-container').style.display = 'none';
+            showSection('quiz');
+            document.getElementById('nav-quiz').classList.add('active');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-container');
+            if (currentQuestion >= quizData.length) { endQuiz(); return; }
+            const q = quizData[currentQuestion];
+            container.innerHTML = `
+                <div class="quiz-header">
+                    <span style="font-weight: 700; color: var(--primary);">سوال ${currentQuestion + 1} از ${quizData.length}</span>
+                    <span style="font-weight: 700; color: var(--success);">امتیاز: ${score}</span>
+                </div>
+                <div class="question" style="margin-bottom: 1.5rem;"><h3 style="font-size: 1.3rem;">${q.question}</h3></div>
+                <div class="options" id="options-container">
+                    ${q.options.map((opt, index) => `<button class="option" onclick="selectOption(${index})">${opt}</button>`).join('')}
+                </div>
+            `;
+        }
+
+        function selectOption(index) {
+            const q = quizData[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            options[q.answer].classList.add('correct');
+            
+            if (index !== q.answer) {
+                options[index].classList.add('wrong');
+                setTimeout(() => { currentQuestion++; renderQuestion(); }, 1500);
+            } else {
+                score++;
+                setTimeout(() => { showCorrectModal(); }, 500);
+            }
+        }
+
+        function showCorrectModal() {
+            const text = document.getElementById('motivation-text');
+            text.innerText = motivations[Math.floor(Math.random() * motivations.length)];
+            document.getElementById('correctModal').classList.add('show');
+        }
+
+        function closeModalAndNext() {
+            document.getElementById('correctModal').classList.remove('show');
+            currentQuestion++;
+            renderQuestion();
+        }
+
+        function endQuiz() {
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('result-container').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+        }
+
+        // =========================================
+        // منطق نمایش و دانلود کارنامه
+        // =========================================
+        function showReport() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (!nameInput) {
+                alert('لطفاً نام خود را وارد کنید!');
+                return;
+            }
+
+            document.getElementById('pdf-name').innerText = nameInput;
+            document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('fa-IR');
+            document.getElementById('pdf-correct').innerText = score;
+            document.getElementById('pdf-wrong').innerText = quizData.length - score;
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('pdf-percentage').innerText = percentage + '%';
+
+            const motText = document.getElementById('pdf-motivation-text');
+            if (score === 10) {
+                motText.innerHTML = "فوق‌العاده بود! تو یک نابغه واقعی در زبان عربی هستی.";
+            } else if (score >= 7) {
+                motText.innerHTML = "خیلی خوب بود! با کمی تمرین بیشتر، عالی می‌شی.";
+            } else {
+                motText.innerHTML = "تلاشت قابل تقدیره! دوباره تلاش کن.";
+            }
+
+            document.getElementById('pdf-preview-modal').classList.add('show');
+        }
+
+        function closePDFPreview() {
+            document.getElementById('pdf-preview-modal').classList.remove('show');
+        }
+
+        function downloadPDF() {
+            const nameInput = document.getElementById('student-name').value.trim() || "دانش_آموز";
+            const element = document.getElementById('report-content');
+            
+            const opt = {
+                margin:       5,
+                filename:     `کارنامه_${nameInput}.pdf`,
+                image:        { type: 'jpeg', quality: 1 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: true,
+                    scrollY: 0,
+                    scrollX: 0,
+                    backgroundColor: '#ffffff'
+                },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function shareLink() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const text = `کارنامه آزمون عربی هفتم\nنام دانش‌آموز: ${nameInput}\nتعداد سوالات: 10\nپاسخ صحیح: ${score}\nپاسخ غلط: ${quizData.length - score}\nدرصد موفقیت: ${Math.round((score / quizData.length) * 100)}%\nمدرسه شهید اژه‌ای یک، شهدای صفه اصفهان`;
+            
+            if (navigator.share) {
+                navigator.share({ title: 'کارنامه آزمون', text: text }).catch(err => { copyToClipboard(text); });
+            } else {
+                copyToClipboard(text);
+            }
+        }
+
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('متن کارنامه کپی شد! می‌توانید آن را برای دیگران ارسال کنید.');
+            } catch (err) {
+                alert('خطا در کپی کردن متن.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- Music Player Logic ---
+        let isPlaying = false;
+        const audio = document.getElementById('bgMusic');
+        const icon = document.getElementById('musicIcon');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                icon.innerText = "🎵";
+                musicBtn.classList.remove('playing');
+            } else {
+                audio.play().then(() => {
+                    icon.innerText = "⏸️";
+                    musicBtn.classList.add('playing');
+                }).catch(e => {
+                    alert("خطا در پخش آهنگ. مطمئن شوید فایل SONG.MP3 در پوشه قرار دارد.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { updateControls(); });
+    </script>
+</body>
+  </html>

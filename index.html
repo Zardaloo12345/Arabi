@@ -54,7 +54,6 @@
         #intro-scene.blue-sky .ground { background: #1e40af; border-top: 3px solid #1e3a8a; }
         #intro-scene.blue-sky .sun { opacity: 0; }
 
-        /* کانتینر برای قرار دادن ساختمان و عکس کنار هم */
         .scene-container {
             display: flex;
             justify-content: center;
@@ -65,7 +64,7 @@
             z-index: 10;
         }
 
-        /* --- ساختمان (با پنجره و آنتن) --- */
+        /* ساختمان (با پنجره و آنتن) */
         .building {
             position: relative;
             width: 300px; height: 400px;
@@ -82,7 +81,6 @@
         }
         @keyframes fadeInSign { to { opacity: 1; } }
 
-        /* پنجره‌های ساختمان */
         .windows {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -126,7 +124,7 @@
         .crow-1 { top: -10px; left: -15px; }
         .crow-2 { top: 30px; right: -15px; }
 
-        /* --- عکس در پهلوی ساختمان با فلش --- */
+        /* عکس در پهلوی ساختمان با فلش */
         .billboard-wrapper {
             position: relative;
         }
@@ -137,7 +135,7 @@
             left: 50%;
             transform: translateX(-50%);
             font-size: 3rem;
-            color: #ef4444; /* رنگ قرمز برای دیده شدن */
+            color: #ef4444;
             animation: pointLeft 1s infinite alternate;
             z-index: 20;
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
@@ -151,7 +149,7 @@
             position: relative;
             width: 300px; height: 400px;
             background: #ffffff;
-            border: 12px solid #78350f; /* قاب چوبی ضخیم */
+            border: 12px solid #78350f;
             border-radius: 10px;
             box-shadow: 0 15px 30px rgba(0,0,0,0.3);
             overflow: hidden;
@@ -404,7 +402,6 @@
         <div class="nav-links">
             <a onclick="showSection('home')" class="active" id="nav-home">صفحه اصلی</a>
             <a onclick="showSection('learn')" id="nav-learn">یادگیری</a>
-            <!-- دکمه آزمون مستقیماً بدون انیمیشن می‌رود -->
             <a onclick="startQuizActual()" id="nav-quiz">آزمون</a>
         </div>
     </nav>
@@ -470,8 +467,8 @@
                     <div class="slide-header"><h2>هَل / أَ</h2><span class="slide-counter">۲ از ۷</span></div>
                     <div class="slide-body">
                         <div class="slide-text">
-                            <h3>آیا (سوال بله / خیر)</h3>
-                            <p>از کلمات <strong>هَلْ</strong> و <strong>أَ</strong> برای پرسیدن سوالاتی استفاده می‌شود که پاسخ آن‌ها معمولاً «بله» (نَعَم) یا «نه» (لا) است. این کلمات در ابتدای جمله می‌آیند و جمله خبری را به پرسشی تبدیل می‌کنند.</p>
+                            <h3>آیا</h3>
+                            <p>از کلمات <strong>هَلْ</strong> و <strong>أَ</strong> برای پرسیدن سوالاتی استفاده می‌شود که پاسخ آن‌ها معمولاً «بله» (نَعَم) یا «خیر» (لا) است. این کلمات در ابتدای جمله می‌آیند و جمله خبری را به پرسشی تبدیل می‌کنند.</p>
                             <p>تفاوت این دو: <strong>هَلْ</strong> فقط در جملات مثبت استفاده می‌شود. اما <strong>أَ</strong> هم در جملات مثبت و هم در جملات منفی استفاده می‌شود (مثال: أَ لَمْ تَفْهَمْ؟ = آیا نفهمیدی؟).</p>
                             
                             <div class="example-box">
@@ -544,7 +541,7 @@
                             <div class="example-box">
                                 <div class="example-text">
                                     <div class="arabic-text">مِنْ أَيْنَ أَنْتَ؟</div>
-                                    <div class="persian-text">أَنَا مِنْ إِيرَان (أَنَا إِيرَانِي).</div>
+                                    <div class="persian-text">أَنَا مِنْ إِيرَان (أَنَا إِيرَانِي).<br>من اهل ایران هستم (من ایرانی هستم).</div>
                                 </div>
                                 <div class="example-sticker">🇮🇷</div>
                             </div>
@@ -559,8 +556,8 @@
                     <div class="slide-body">
                         <div class="slide-text">
                             <h3>چه / چیست</h3>
-                            <p>از <strong>مَا</strong> و <strong>مَاذَا</strong> برای پرسش درباره اشیاء، مفاهیم و امور غیرانسانی استفاده می‌شود. زمانی که نمی‌دانیم یک شیء چیست یا چه کاری انجام می‌دهیم، از این کلمات استفاده می‌کنیم.</p>
-                            <p>کلمه «مَا» معمولاً برای پرسیدن درباره اشیاء و مفاهیم به کار می‌رود. اما «مَاذَا» بیشتر برای پرسیدن درباره وقایع، اعمال یا محتویات استفاده می‌شود.</p>
+                            <p>از <strong>مَا</strong> و <strong>مَاذَا</strong> برای پرسش درباره اشیاء، مفاهیم و امور غیرانسانی استفاده می‌شود. زمانی که نمی‌دانیم یک شیء چیست یا چه کاری انجام می‌شود، از این کلمات استفاده می‌کنیم.</p>
+                            <p>کلمه «مَا» معمولاً برای پرسیدن درباره اشیاء و مفاهیم به کار می‌رود. اما «مَاذَا» بیشتر برای پرسیدن درباره وقایع، اعمال یا محتوا استفاده می‌شود.</p>
                             
                             <div class="example-box">
                                 <div class="example-text">
@@ -715,16 +712,13 @@
         const introScene = document.getElementById('intro-scene');
         const sceneContainer = document.getElementById('sceneContainer');
 
-        // انیمیشن زوم روی ساختمان و عکس
         setTimeout(() => { sceneContainer.style.transform = 'scale(1.3)'; }, 3000);
         
-        // آبی شدن آسمان و ظاهر شدن کلمات
         setTimeout(() => {
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
         }, 5000);
 
-        // محو شدن صحنه و ورود به سایت
         setTimeout(() => {
             introScene.classList.add('fade-out');
             setTimeout(() => { introScene.style.display = 'none'; showSection('home'); }, 1000);
@@ -783,7 +777,6 @@
         let currentQuestion = 0;
         let score = 0;
 
-        // تابع آزمون که مستقیماً اجرا می‌شود (بدون انیمیشن)
         function startQuizActual() {
             currentQuestion = 0;
             score = 0;

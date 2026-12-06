@@ -36,7 +36,7 @@
         }
 
         /* =========================================
-           انیمیشن‌ها
+           انیمیشن‌ها (تبدیل به تابلو)
            ========================================= */
         .full-screen-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -54,62 +54,46 @@
         #intro-scene.blue-sky .ground { background: #1e40af; border-top: 3px solid #1e3a8a; }
         #intro-scene.blue-sky .sun { opacity: 0; }
         
-        .building {
-            position: absolute; bottom: 30%; width: 300px; height: 400px;
-            background: #cbd5e1; border: 5px solid #94a3b8; border-bottom: none;
-            display: flex; flex-direction: column; align-items: center;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+        /* پایه تیر چراغ برق یا تابلوی بزرگ */
+        .billboard-pole {
+            position: absolute; bottom: 30%; width: 30px; height: 100px;
+            background: #94a3b8; border: 3px solid #64748b;
             transition: all 1.5s ease;
         }
 
+        /* خود تابلو (کادر عکس) */
+        .billboard {
+            position: absolute; bottom: 40%; 
+            width: 350px; height: 350px;
+            background: #ffffff; 
+            border: 12px solid #78350f; /* قاب چوبی ضخیم و صاف */
+            border-radius: 10px; /* گوشه‌های کمی گرد */
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            transition: all 1.5s ease;
+            overflow: hidden;
+        }
+
+        /* عکس شما داخل قاب (بدون کجی) */
+        .billboard-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* عکس دقیقا فیت کادر میشه */
+            object-position: center;
+        }
+
         .signboard {
-            position: absolute; top: 20px; width: 80%; background: #1e293b;
-            color: #fbbf24; padding: 15px; text-align: center; border-radius: 10px;
-            border: 3px solid #fbbf24; font-weight: bold; font-size: 1.2rem;
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+            width: 80%; background: rgba(30, 41, 59, 0.9);
+            color: #fbbf24; padding: 10px; text-align: center; border-radius: 8px;
+            font-weight: bold; font-size: 1.1rem;
             opacity: 0; animation: fadeInSign 1s ease 1s forwards;
+            z-index: 10;
         }
         @keyframes fadeInSign { to { opacity: 1; } }
 
-        /* درها (شبیه‌سازی در واقعی) */
-        .doors {
-            position: absolute; bottom: 0; width: 120px; height: 180px;
-            display: flex; perspective: 1200px; /* عمق بیشتر برای واقعی تر شدن */
-            background: #451a03; /* پس زمینه تیره در صورت باز شدن */
-        }
-        
-        /* دیوار پشت در (عکس شما) */
-        .door-background {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('door-bg.jpg'); /* نام عکس پس زمینه */
-            background-size: cover;
-            background-position: center;
-            z-index: 1;
-        }
-
-        .door-left, .door-right {
-            width: 50%; height: 100%; 
-            background: #78350f; border: 3px solid #451a03;
-            transition: transform 2s ease-in-out; 
-            z-index: 2; /* بالای عکس */
-        }
-
-        .door-left {
-            transform-origin: left center; /* لولا در سمت چپ */
-        }
-        .door-right {
-            transform-origin: right center; /* لولا در سمت راست */
-        }
-        
-        /* باز شدن به سمت بیرون (زاویه مثبت و منفی) */
-        .doors.open .door-left { 
-            transform: rotateY(120deg); 
-        }
-        .doors.open .door-right { 
-            transform: rotateY(-120deg); 
-        }
-
         .camera-zoom {
-            width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+            width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
             transition: transform 4s ease-in-out;
         }
 
@@ -293,6 +277,7 @@
         @keyframes pulseMusic { 0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); } 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); } }
 
         @media (max-width: 768px) {
+            .billboard { width: 280px; height: 280px; }
             .hero-banner { padding: 3rem 1rem; }
             .hero-banner h1 { font-size: 2rem; }
             nav { flex-direction: column; gap: 1rem; padding: 1rem; }
@@ -314,7 +299,7 @@
 </head>
 <body>
 
-    <!-- صحنه انیمیشن اول (بدون آدمک) -->
+    <!-- صحنه انیمیشن اول (تبدیل به تابلو) -->
     <div id="intro-scene" class="full-screen-overlay">
         <div class="sun"></div>
         <div class="ground"></div>
@@ -326,14 +311,14 @@
         <div class="floating-word" style="top: 40%; left: 40%; animation-delay: 1.5s;">هَلْ</div>
 
         <div class="camera-zoom" id="cameraZoom">
-            <div class="building">
+            <!-- پایه تابلو -->
+            <div class="billboard-pole"></div>
+            
+            <!-- خود تابلو (عکس شما) -->
+            <div class="billboard">
+                <!-- عکسی که فرستادید (صاف و بدون کجی) -->
+                <img src="door-bg.jpg" alt="تابلو" class="billboard-image">
                 <div class="signboard">به دنیای عربی هفتم خوش آمدید</div>
-                <!-- درها با عکس پس زمینه شما -->
-                <div class="doors" id="buildingDoors">
-                    <div class="door-background"></div> <!-- عکسی که فرستادید -->
-                    <div class="door-left"></div> <!-- درب چپ -->
-                    <div class="door-right"></div> <!-- درب راست -->
-                </div>
             </div>
         </div>
 
@@ -661,12 +646,12 @@
 
     <script>
         const introScene = document.getElementById('intro-scene');
-        const doors = document.getElementById('buildingDoors');
         const cameraZoom = document.getElementById('cameraZoom');
         const introDialogue = document.getElementById('introDialogue');
 
-        setTimeout(() => { doors.classList.add('open'); }, 3000);
-        setTimeout(() => { cameraZoom.style.transform = 'scale(2.5) translateY(-10px)'; }, 4000);
+        // انیمیشن زوم روی تابلو
+        setTimeout(() => { cameraZoom.style.transform = 'scale(1.5) translateY(-10px)'; }, 3000);
+        
         setTimeout(() => {
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
@@ -702,7 +687,7 @@
 
             introDialogue.innerText = texts[sectionId];
             introDialogue.style.top = 'auto';
-            introDialogue.style.bottom = '10%'; /* تنظیم موقعیت پیام */
+            introDialogue.style.bottom = '10%'; 
             introDialogue.classList.add('show');
 
             setTimeout(() => {

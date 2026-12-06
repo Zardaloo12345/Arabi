@@ -36,7 +36,7 @@
         }
 
         /* =========================================
-           انیمیشن‌ها (ساختمان + عکس در پهلوی آن)
+           انیمیشن‌ها (ساختمان با پنجره و آنتن، عکس در پهلوی آن)
            ========================================= */
         .full-screen-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -59,13 +59,13 @@
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            gap: 40px;
-            margin-bottom: 30vh; /* فاصله از زمین */
+            gap: 60px;
+            margin-bottom: 30vh; 
             transition: transform 4s ease-in-out;
             z-index: 10;
         }
 
-        /* ساختمان (بدون در) */
+        /* --- ساختمان (با پنجره و آنتن) --- */
         .building {
             position: relative;
             width: 300px; height: 400px;
@@ -78,11 +78,75 @@
             position: absolute; top: 20px; width: 80%; background: #1e293b;
             color: #fbbf24; padding: 15px; text-align: center; border-radius: 10px;
             border: 3px solid #fbbf24; font-weight: bold; font-size: 1.2rem;
-            opacity: 0; animation: fadeInSign 1s ease 1s forwards;
+            opacity: 0; animation: fadeInSign 1s ease 1s forwards; z-index: 5;
         }
         @keyframes fadeInSign { to { opacity: 1; } }
 
-        /* قاب عکس در پهلوی ساختمان */
+        /* پنجره‌های ساختمان */
+        .windows {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 80%;
+            margin-top: 100px;
+        }
+        .window {
+            height: 60px;
+            background: #38bdf8;
+            border: 4px solid #64748b;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* آنتن و کلاغ‌ها */
+        .antenna {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 120px;
+            background: #475569;
+        }
+        .antenna::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: -20px; width: 46px; height: 6px; background: #475569;
+        }
+        .antenna::after {
+            content: '';
+            position: absolute;
+            top: 50px; left: -15px; width: 36px; height: 6px; background: #475569;
+        }
+        .crow {
+            position: absolute;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .crow-1 { top: -10px; left: -15px; }
+        .crow-2 { top: 30px; right: -15px; }
+
+        /* --- عکس در پهلوی ساختمان با فلش --- */
+        .billboard-wrapper {
+            position: relative;
+        }
+        
+        .arrow-to-building {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #ef4444; /* رنگ قرمز برای دیده شدن */
+            animation: pointLeft 1s infinite alternate;
+            z-index: 20;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        @keyframes pointLeft {
+            from { transform: translateX(-50%) translateX(0); }
+            to { transform: translateX(-50%) translateX(-30px); }
+        }
+
         .side-image-frame {
             position: relative;
             width: 300px; height: 400px;
@@ -283,7 +347,7 @@
 </head>
 <body>
 
-    <!-- صحنه انیمیشن اول (ساختمان و عکس کنار هم، بدون در و بدون متن) -->
+    <!-- صحنه انیمیشن اول (ساختمان با پنجره و آنتن، عکس کنار آن با فلش) -->
     <div id="intro-scene" class="full-screen-overlay">
         <div class="sun"></div>
         <div class="ground"></div>
@@ -295,15 +359,34 @@
         <div class="floating-word" style="top: 40%; left: 40%; animation-delay: 1.5s;">هَلْ</div>
 
         <div class="scene-container" id="sceneContainer">
-            <!-- عکس در پهلوی ساختمان -->
-            <div class="side-image-frame">
-                <img src="door-bg.jpg" alt="تابلو">
+            
+            <!-- عکس در پهلوی ساختمان (سمت راست) -->
+            <div class="billboard-wrapper">
+                <!-- فلش قرمز که به سمت ساختمان (چپ) اشاره می‌کند -->
+                <div class="arrow-to-building">⬅️</div>
+                <div class="side-image-frame">
+                    <img src="door-bg.jpg" alt="تابلو">
+                </div>
             </div>
             
-            <!-- ساختمان بدون در -->
+            <!-- ساختمان (سمت چپ) با پنجره و آنتن -->
             <div class="building">
+                <!-- آنتن و کلاغ‌ها -->
+                <div class="antenna">
+                    <div class="crow crow-1">🐦‍⬛</div>
+                    <div class="crow crow-2">🐦‍⬛</div>
+                </div>
+                
                 <div class="signboard">به دنیای عربی هفتم خوش آمدید</div>
+                
+                <!-- پنجره‌های ساختمان -->
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                </div>
             </div>
+
         </div>
 
         <button class="skip-btn" onclick="skipIntro()">رد کردن انیمیشن ⏭</button>
@@ -321,7 +404,8 @@
         <div class="nav-links">
             <a onclick="showSection('home')" class="active" id="nav-home">صفحه اصلی</a>
             <a onclick="showSection('learn')" id="nav-learn">یادگیری</a>
-            <a onclick="playOutroAndGoToQuiz()" id="nav-quiz">آزمون</a>
+            <!-- دکمه آزمون مستقیماً بدون انیمیشن می‌رود -->
+            <a onclick="startQuizActual()" id="nav-quiz">آزمون</a>
         </div>
     </nav>
 
@@ -553,7 +637,7 @@
                 <div class="slider-controls">
                     <button class="btn btn-outline" id="prevBtn" onclick="changeSlide(-1)" style="opacity: 0.5; pointer-events: none;">⬅️ قبلی</button>
                     <button class="btn" id="nextBtn" onclick="changeSlide(1)">بعدی ➡️</button>
-                    <button class="btn btn-success" id="goToQuizBtn" onclick="playOutroAndGoToQuiz()" style="display: none;">رفتن به آزمون 🚀</button>
+                    <button class="btn btn-success" id="goToQuizBtn" onclick="startQuizActual()" style="display: none;">رفتن به آزمون 🚀</button>
                 </div>
             </div>
         </section>
@@ -651,22 +735,6 @@
             showSection('home');
         }
 
-        // تابع خداحافظی (حذف متن و فقط نمایش گذرا)
-        function playOutroAndGoToQuiz() {
-            introScene.style.display = 'flex';
-            introScene.classList.remove('fade-out');
-            introScene.classList.add('blue-sky');
-            introScene.classList.add('show-words');
-            
-            setTimeout(() => {
-                introScene.classList.add('fade-out');
-                setTimeout(() => {
-                    introScene.style.display = 'none';
-                    startQuizActual();
-                }, 1500);
-            }, 3000); // فقط 3 ثانیه نمایش بدون متن
-        }
-
         function showSection(sectionId) {
             document.querySelectorAll('section').forEach(sec => sec.classList.remove('active-section'));
             document.getElementById(sectionId).classList.add('active-section');
@@ -715,6 +783,7 @@
         let currentQuestion = 0;
         let score = 0;
 
+        // تابع آزمون که مستقیماً اجرا می‌شود (بدون انیمیشن)
         function startQuizActual() {
             currentQuestion = 0;
             score = 0;

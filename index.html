@@ -36,7 +36,7 @@
         }
 
         /* =========================================
-           انیمیشن‌ها (تبدیل به تابلو)
+           انیمیشن‌ها (ساختمان + عکس در پهلوی آن)
            ========================================= */
         .full-screen-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -53,50 +53,52 @@
         .ground { position: absolute; bottom: 0; width: 100%; height: 30%; background: #22c55e; transition: background-color 1s; border-top: 3px solid #16a34a; }
         #intro-scene.blue-sky .ground { background: #1e40af; border-top: 3px solid #1e3a8a; }
         #intro-scene.blue-sky .sun { opacity: 0; }
-        
-        /* پایه تیر چراغ برق یا تابلوی بزرگ */
-        .billboard-pole {
-            position: absolute; bottom: 30%; width: 30px; height: 100px;
-            background: #94a3b8; border: 3px solid #64748b;
-            transition: all 1.5s ease;
+
+        /* کانتینر برای قرار دادن ساختمان و عکس کنار هم */
+        .scene-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            margin-bottom: 30vh; /* فاصله از زمین */
+            transition: transform 4s ease-in-out;
+            z-index: 10;
         }
 
-        /* خود تابلو (کادر عکس) */
-        .billboard {
-            position: absolute; bottom: 40%; 
-            width: 350px; height: 350px;
-            background: #ffffff; 
-            border: 12px solid #78350f; /* قاب چوبی ضخیم و صاف */
-            border-radius: 10px; /* گوشه‌های کمی گرد */
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-            transition: all 1.5s ease;
-            overflow: hidden;
-        }
-
-        /* عکس شما داخل قاب (بدون کجی) */
-        .billboard-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* عکس دقیقا فیت کادر میشه */
-            object-position: center;
+        /* ساختمان (بدون در) */
+        .building {
+            position: relative;
+            width: 300px; height: 400px;
+            background: #cbd5e1; border: 5px solid #94a3b8; border-bottom: none;
+            display: flex; flex-direction: column; align-items: center;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
         }
 
         .signboard {
-            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
-            width: 80%; background: rgba(30, 41, 59, 0.9);
-            color: #fbbf24; padding: 10px; text-align: center; border-radius: 8px;
-            font-weight: bold; font-size: 1.1rem;
+            position: absolute; top: 20px; width: 80%; background: #1e293b;
+            color: #fbbf24; padding: 15px; text-align: center; border-radius: 10px;
+            border: 3px solid #fbbf24; font-weight: bold; font-size: 1.2rem;
             opacity: 0; animation: fadeInSign 1s ease 1s forwards;
-            z-index: 10;
         }
         @keyframes fadeInSign { to { opacity: 1; } }
 
-        .camera-zoom {
-            width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: transform 4s ease-in-out;
+        /* قاب عکس در پهلوی ساختمان */
+        .side-image-frame {
+            position: relative;
+            width: 300px; height: 400px;
+            background: #ffffff;
+            border: 12px solid #78350f; /* قاب چوبی ضخیم */
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .side-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
+        /* کلمات معلق */
         .floating-word {
             position: absolute; color: rgba(255, 255, 255, 0.7);
             font-size: 3rem; font-weight: bold; direction: rtl;
@@ -111,22 +113,6 @@
             50% { transform: translateY(-30px) rotate(5deg); }
         }
         @keyframes fadeInWord { to { opacity: 1; } }
-
-        /* حباب دیالوگ (بدون راهنما) */
-        .dialogue-box {
-            position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
-            background: white; padding: 15px 25px; border-radius: 15px;
-            font-size: 1.3rem; font-weight: bold; color: #1e293b;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            opacity: 0; pointer-events: none; transition: opacity 0.5s ease, bottom 0.5s ease;
-            border: 3px solid #6366f1; text-align: center; min-width: 250px;
-            z-index: 600;
-        }
-        .dialogue-box::after {
-            content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
-            border-width: 15px 15px 0; border-style: solid; border-color: white transparent transparent transparent;
-        }
-        .dialogue-box.show { opacity: 1; }
 
         .skip-btn {
             position: absolute; bottom: 20px; right: 20px;
@@ -277,7 +263,7 @@
         @keyframes pulseMusic { 0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); } 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); } }
 
         @media (max-width: 768px) {
-            .billboard { width: 280px; height: 280px; }
+            .scene-container { transform: scale(0.6); gap: 20px; margin-bottom: 20vh; }
             .hero-banner { padding: 3rem 1rem; }
             .hero-banner h1 { font-size: 2rem; }
             nav { flex-direction: column; gap: 1rem; padding: 1rem; }
@@ -291,15 +277,13 @@
             
             .example-box { flex-direction: column; text-align: center; gap: 0.5rem; }
             .example-box .arabic-text, .example-box .persian-text { text-align: center; }
-            
-            .dialogue-box { width: 90%; font-size: 1.1rem; padding: 10px 20px; }
             #report-content { padding: 15px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- صحنه انیمیشن اول (تبدیل به تابلو) -->
+    <!-- صحنه انیمیشن اول (ساختمان و عکس کنار هم، بدون در و بدون متن) -->
     <div id="intro-scene" class="full-screen-overlay">
         <div class="sun"></div>
         <div class="ground"></div>
@@ -310,19 +294,18 @@
         <div class="floating-word" style="top: 75%; right: 15%; animation-delay: 0.5s;">كَيْفَ</div>
         <div class="floating-word" style="top: 40%; left: 40%; animation-delay: 1.5s;">هَلْ</div>
 
-        <div class="camera-zoom" id="cameraZoom">
-            <!-- پایه تابلو -->
-            <div class="billboard-pole"></div>
+        <div class="scene-container" id="sceneContainer">
+            <!-- عکس در پهلوی ساختمان -->
+            <div class="side-image-frame">
+                <img src="door-bg.jpg" alt="تابلو">
+            </div>
             
-            <!-- خود تابلو (عکس شما) -->
-            <div class="billboard">
-                <!-- عکسی که فرستادید (صاف و بدون کجی) -->
-                <img src="door-bg.jpg" alt="تابلو" class="billboard-image">
+            <!-- ساختمان بدون در -->
+            <div class="building">
                 <div class="signboard">به دنیای عربی هفتم خوش آمدید</div>
             </div>
         </div>
 
-        <div class="dialogue-box" id="introDialogue"></div>
         <button class="skip-btn" onclick="skipIntro()">رد کردن انیمیشن ⏭</button>
     </div>
 
@@ -336,9 +319,9 @@
     <nav>
         <div class="logo"><span class="logo-icon">🎓</span> عربی هفتم</div>
         <div class="nav-links">
-            <a onclick="guideNavigation('home')" class="active" id="nav-home">صفحه اصلی</a>
-            <a onclick="guideNavigation('learn')" id="nav-learn">یادگیری</a>
-            <a onclick="guideNavigation('quiz')" id="nav-quiz">آزمون</a>
+            <a onclick="showSection('home')" class="active" id="nav-home">صفحه اصلی</a>
+            <a onclick="showSection('learn')" id="nav-learn">یادگیری</a>
+            <a onclick="playOutroAndGoToQuiz()" id="nav-quiz">آزمون</a>
         </div>
     </nav>
 
@@ -348,12 +331,12 @@
                 <div class="school-name">مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</div>
                 <h1>به دنیای عربی هفتم خوش آمدید</h1>
                 <p>یادگیری کلمات پرسشی با روشی نوین، تعاملی و جذاب</p>
-                <button class="btn" onclick="guideNavigation('learn')" style="background: white; color: var(--primary); margin-top: 1rem; font-size: 1.1rem;">شروع یادگیری 🚀</button>
+                <button class="btn" onclick="showSection('learn')" style="background: white; color: var(--primary); margin-top: 1rem; font-size: 1.1rem;">شروع یادگیری 🚀</button>
             </div>
             
             <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text);">مباحث درسی</h2>
             <div class="topics-grid">
-                <div class="topic-card active-topic" onclick="guideNavigation('learn')">
+                <div class="topic-card active-topic" onclick="showSection('learn')">
                     <div class="topic-icon">❓</div>
                     <h3>کلمات پرسشی</h3>
                     <p>آموزش، مثال و آزمون تعاملی</p>
@@ -646,23 +629,18 @@
 
     <script>
         const introScene = document.getElementById('intro-scene');
-        const cameraZoom = document.getElementById('cameraZoom');
-        const introDialogue = document.getElementById('introDialogue');
+        const sceneContainer = document.getElementById('sceneContainer');
 
-        // انیمیشن زوم روی تابلو
-        setTimeout(() => { cameraZoom.style.transform = 'scale(1.5) translateY(-10px)'; }, 3000);
+        // انیمیشن زوم روی ساختمان و عکس
+        setTimeout(() => { sceneContainer.style.transform = 'scale(1.3)'; }, 3000);
         
+        // آبی شدن آسمان و ظاهر شدن کلمات
         setTimeout(() => {
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
-            setTimeout(() => {
-                introDialogue.innerText = "با من بیا...";
-                introDialogue.style.top = 'auto';
-                introDialogue.style.bottom = '60%';
-                introDialogue.classList.add('show');
-            }, 1000);
         }, 5000);
 
+        // محو شدن صحنه و ورود به سایت
         setTimeout(() => {
             introScene.classList.add('fade-out');
             setTimeout(() => { introScene.style.display = 'none'; showSection('home'); }, 1000);
@@ -673,53 +651,20 @@
             showSection('home');
         }
 
-        function guideNavigation(sectionId) {
-            const texts = {
-                'home': "اینجا صفحه اصلیه! می‌تونی مباحث رو انتخاب کنی.",
-                'learn': "این بخش یادگیریه! کلمات پرسشی رو با مثال یاد بگیر.",
-                'quiz': "اینجا آزمونه! آماده‌ای؟"
-            };
-
-            if (sectionId === 'quiz') {
-                playOutroAndGoToQuiz();
-                return;
-            }
-
-            introDialogue.innerText = texts[sectionId];
-            introDialogue.style.top = 'auto';
-            introDialogue.style.bottom = '10%'; 
-            introDialogue.classList.add('show');
-
-            setTimeout(() => {
-                introDialogue.classList.remove('show');
-            }, 3000);
-
-            showSection(sectionId);
-        }
-
+        // تابع خداحافظی (حذف متن و فقط نمایش گذرا)
         function playOutroAndGoToQuiz() {
             introScene.style.display = 'flex';
             introScene.classList.remove('fade-out');
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
             
-            introDialogue.style.top = '20%';
-            introDialogue.style.bottom = 'auto';
-            
-            introDialogue.innerText = "آفرین! تو بخش یادگیری رو با موفقیت گذروندی...";
-            introDialogue.classList.add('show');
-            
-            setTimeout(() => {
-                introDialogue.innerText = "دیگه خودت می‌تونی سوالاتو جواب بدی......خداحافظ";
-            }, 3000);
-
             setTimeout(() => {
                 introScene.classList.add('fade-out');
                 setTimeout(() => {
                     introScene.style.display = 'none';
                     startQuizActual();
                 }, 1500);
-            }, 7000);
+            }, 3000); // فقط 3 ثانیه نمایش بدون متن
         }
 
         function showSection(sectionId) {

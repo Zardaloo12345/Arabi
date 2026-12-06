@@ -70,16 +70,17 @@
         }
         @keyframes fadeInSign { to { opacity: 1; } }
 
-        /* درها */
+        /* درها (شبیه‌سازی در واقعی) */
         .doors {
             position: absolute; bottom: 0; width: 120px; height: 180px;
-            display: flex; perspective: 1000px; 
+            display: flex; perspective: 1200px; /* عمق بیشتر برای واقعی تر شدن */
+            background: #451a03; /* پس زمینه تیره در صورت باز شدن */
         }
         
-        /* دیوار پشت در (عکسی که فرستادید) */
+        /* دیوار پشت در (عکس شما) */
         .door-background {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('door-bg.jpg'); /* نام عکسی که فرستادید */
+            background-image: url('door-bg.jpg'); /* نام عکس پس زمینه */
             background-size: cover;
             background-position: center;
             z-index: 1;
@@ -89,13 +90,23 @@
             width: 50%; height: 100%; 
             background: #78350f; border: 3px solid #451a03;
             transition: transform 2s ease-in-out; 
-            transform-origin: left; 
-            z-index: 2; /* بالای عکس قرار بگیرند */
+            z-index: 2; /* بالای عکس */
         }
-        .door-right { transform-origin: right; }
+
+        .door-left {
+            transform-origin: left center; /* لولا در سمت چپ */
+        }
+        .door-right {
+            transform-origin: right center; /* لولا در سمت راست */
+        }
         
-        .doors.open .door-left { transform: rotateY(-120deg); }
-        .doors.open .door-right { transform: rotateY(120deg); }
+        /* باز شدن به سمت بیرون (زاویه مثبت و منفی) */
+        .doors.open .door-left { 
+            transform: rotateY(120deg); 
+        }
+        .doors.open .door-right { 
+            transform: rotateY(-120deg); 
+        }
 
         .camera-zoom {
             width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
@@ -117,24 +128,7 @@
         }
         @keyframes fadeInWord { to { opacity: 1; } }
 
-        /* راهنما (آدمک) */
-        .guide-character {
-            position: absolute; bottom: 30%; left: 20%; width: 100px; height: 200px;
-            opacity: 0; transition: opacity 1s ease, left 0.5s ease, bottom 0.5s ease;
-            z-index: 500;
-        }
-        .guide-character.show { opacity: 1; }
-        .guide-character.wave .arm-right { animation: waveHand 0.5s ease-in-out infinite alternate; }
-
-        .guide-head { width: 50px; height: 50px; background: #fcd34d; border-radius: 50%; margin: 0 auto; position: relative; }
-        .guide-body { width: 60px; height: 80px; background: #6366f1; border-radius: 10px; margin: 0 auto; }
-        .guide-legs { display: flex; justify-content: space-between; width: 50px; margin: 0 auto; }
-        .guide-leg { width: 15px; height: 50px; background: #1e293b; border-radius: 5px; }
-        .guide-arm { position: absolute; top: 60px; width: 15px; height: 60px; background: #6366f1; border-radius: 5px; transform-origin: top; }
-        .arm-left { left: -5px; transform: rotate(20deg); }
-        .arm-right { right: -5px; transform: rotate(-20deg); }
-        @keyframes waveHand { 0% { transform: rotate(-20deg); } 100% { transform: rotate(-80deg); } }
-
+        /* حباب دیالوگ (بدون راهنما) */
         .dialogue-box {
             position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
             background: white; padding: 15px 25px; border-radius: 15px;
@@ -320,7 +314,7 @@
 </head>
 <body>
 
-    <!-- صحنه انیمیشن اول (با عکس شما) -->
+    <!-- صحنه انیمیشن اول (بدون آدمک) -->
     <div id="intro-scene" class="full-screen-overlay">
         <div class="sun"></div>
         <div class="ground"></div>
@@ -340,18 +334,6 @@
                     <div class="door-left"></div> <!-- درب چپ -->
                     <div class="door-right"></div> <!-- درب راست -->
                 </div>
-            </div>
-        </div>
-
-        <!-- آدمک -->
-        <div class="guide-character" id="introGuide">
-            <div class="guide-head"></div>
-            <div class="guide-body"></div>
-            <div class="guide-arm arm-left"></div>
-            <div class="guide-arm arm-right"></div>
-            <div class="guide-legs">
-                <div class="guide-leg"></div>
-                <div class="guide-leg"></div>
             </div>
         </div>
 
@@ -681,7 +663,6 @@
         const introScene = document.getElementById('intro-scene');
         const doors = document.getElementById('buildingDoors');
         const cameraZoom = document.getElementById('cameraZoom');
-        const introGuide = document.getElementById('introGuide');
         const introDialogue = document.getElementById('introDialogue');
 
         setTimeout(() => { doors.classList.add('open'); }, 3000);
@@ -690,7 +671,6 @@
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
             setTimeout(() => {
-                introGuide.classList.add('show');
                 introDialogue.innerText = "با من بیا...";
                 introDialogue.style.top = 'auto';
                 introDialogue.style.bottom = '60%';
@@ -720,20 +700,13 @@
                 return;
             }
 
-            introGuide.style.display = 'block';
-            introGuide.style.left = '10%';
-            introGuide.style.bottom = '10%';
-            introGuide.classList.add('show');
-            
             introDialogue.innerText = texts[sectionId];
             introDialogue.style.top = 'auto';
-            introDialogue.style.bottom = '30%'; 
+            introDialogue.style.bottom = '10%'; /* تنظیم موقعیت پیام */
             introDialogue.classList.add('show');
 
             setTimeout(() => {
-                introGuide.classList.remove('show');
                 introDialogue.classList.remove('show');
-                setTimeout(() => { introGuide.style.display = 'none'; }, 500);
             }, 3000);
 
             showSection(sectionId);
@@ -744,12 +717,6 @@
             introScene.classList.remove('fade-out');
             introScene.classList.add('blue-sky');
             introScene.classList.add('show-words');
-            
-            introGuide.style.display = 'block';
-            introGuide.style.left = '50%';
-            introGuide.style.transform = 'translateX(-50%)';
-            introGuide.style.bottom = '30%'; 
-            introGuide.classList.add('show', 'wave');
             
             introDialogue.style.top = '20%';
             introDialogue.style.bottom = 'auto';
@@ -765,8 +732,6 @@
                 introScene.classList.add('fade-out');
                 setTimeout(() => {
                     introScene.style.display = 'none';
-                    introGuide.classList.remove('wave');
-                    introGuide.style.transform = 'none';
                     startQuizActual();
                 }, 1500);
             }, 7000);

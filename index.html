@@ -13,7 +13,7 @@
             --primary: #6366f1;
             --primary-dark: #4f46e5;
             --bg: #f1f5f9;
-            --text: #1e293b;
+            --text: #1e293b; /* مشکی تیره */
             --text-light: #64748b;
             --card-bg: #ffffff;
             --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
@@ -36,7 +36,7 @@
         }
 
         /* =========================================
-           انیمیشن‌ها (ساختمان با پنجره و آنتن، عکس در پهلوی آن)
+           انیمیشن‌ها
            ========================================= */
         .full-screen-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -64,7 +64,6 @@
             z-index: 10;
         }
 
-        /* ساختمان (با پنجره و آنتن) */
         .building {
             position: relative;
             width: 300px; height: 400px;
@@ -96,7 +95,6 @@
             box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
         }
 
-        /* آنتن و کلاغ‌ها */
         .antenna {
             position: absolute;
             top: -120px;
@@ -124,7 +122,6 @@
         .crow-1 { top: -10px; left: -15px; }
         .crow-2 { top: 30px; right: -15px; }
 
-        /* عکس در پهلوی ساختمان با فلش */
         .billboard-wrapper {
             position: relative;
         }
@@ -160,7 +157,6 @@
             object-fit: cover;
         }
 
-        /* کلمات معلق */
         .floating-word {
             position: absolute; color: rgba(255, 255, 255, 0.7);
             font-size: 3rem; font-weight: bold; direction: rtl;
@@ -276,13 +272,53 @@
 
         .slider-controls { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--bg); }
 
+        /* =========================================
+           استایل بخش آزمون (رفع قرمز شدن متن‌ها)
+           ========================================= */
         .quiz-container, .result-container { background: var(--card-bg); padding: 3rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; }
         .result-container { display: none; text-align: center; }
         .quiz-header { display: flex; justify-content: space-between; margin-bottom: 2rem; border-bottom: 2px solid var(--bg); padding-bottom: 1rem; }
-        .option { display: block; width: 100%; padding: 1.2rem; margin-bottom: 1rem; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; background: white; text-align: right; font-family: inherit; font-size: 1.1rem; transition: all 0.2s; color: var(--text); }
+        
+        .question h3 { 
+            font-size: 1.3rem; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.8; 
+            color: #1e293b; /* مشکی تیره */
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .option { 
+            display: block; 
+            width: 100%; 
+            padding: 1.2rem; 
+            margin-bottom: 1rem; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 16px; 
+            cursor: pointer; 
+            background: white; 
+            text-align: right; 
+            font-family: inherit; 
+            font-size: 1.1rem; 
+            transition: all 0.2s; 
+            color: #1e293b; /* متن مشکی */
+            line-height: 1.8; 
+            word-break: break-word; 
+        }
         .option:hover { border-color: var(--primary); background: #f8fafc; }
-        .option.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
-        .option.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+        
+        /* تغییر مهم: پس‌زمینه سبز/قرمز ملایم، اما متن همیشه مشکی */
+        .option.correct { 
+            background: #d1fae5; 
+            border-color: #10b981; 
+            color: #1e293b; /* متن مشکی */
+            font-weight: bold;
+        }
+        .option.wrong { 
+            background: #fee2e2; 
+            border-color: #ef4444; 
+            color: #1e293b; /* متن مشکی */
+        }
         
         .input-group { margin-bottom: 1.5rem; text-align: right; }
         .input-group input { width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 16px; font-family: inherit; font-size: 1.1rem; outline: none; transition: border-color 0.3s; }
@@ -360,7 +396,6 @@
             
             <!-- عکس در پهلوی ساختمان (سمت راست) -->
             <div class="billboard-wrapper">
-                <!-- فلش قرمز که به سمت ساختمان (چپ) اشاره می‌کند -->
                 <div class="arrow-to-building">⬅️</div>
                 <div class="side-image-frame">
                     <img src="door-bg.jpg" alt="تابلو">
@@ -369,7 +404,6 @@
             
             <!-- ساختمان (سمت چپ) با پنجره و آنتن -->
             <div class="building">
-                <!-- آنتن و کلاغ‌ها -->
                 <div class="antenna">
                     <div class="crow crow-1">🐦‍⬛</div>
                     <div class="crow crow-2">🐦‍⬛</div>
@@ -377,7 +411,6 @@
                 
                 <div class="signboard">به دنیای عربی هفتم خوش آمدید</div>
                 
-                <!-- پنجره‌های ساختمان -->
                 <div class="windows">
                     <div class="window"></div><div class="window"></div><div class="window"></div>
                     <div class="window"></div><div class="window"></div><div class="window"></div>
@@ -766,10 +799,10 @@
             { question: "برای پرسیدن «چه کسی» از کدام کلمه استفاده می‌کنیم؟", options: ["مَنْ", "مَا", "أَيْنَ", "لِمَنْ"], answer: 0 },
             { question: "معنی «لِمَنْ» چیست؟", options: ["مال چه کسی", "از کجا", "چند", "چه چیزی"], answer: 0 },
             { question: "کدام کلمه برای پرسش درباره تعداد استفاده می‌شود؟", options: ["كَيْفَ", "مَا", "كَمْ", "أَيْنَ"], answer: 2 },
-            { question: "«مَا هَذَا؟» ترجمه صحیح کدام است؟", options: ["چه کسی", "کجا", "چیست", "مال چه کسی"], answer: 2 },
+            { question: "«مَا هَذَا؟» ترجمه صحیح کدام است؟", options: ["این کیست؟", "کجاست؟", " این چیست؟", "مال چه کسی است؟"], answer: 2 },
             { question: "کدام کلمه به معنای «چطور» است؟", options: ["كَيْفَ", "أَيْنَ", "مَنْ", "هَلْ"], answer: 0 },
-            { question: "«مَنْ هَذَا؟» یعنی چه؟", options: ["چیست؟", "چه کسی است؟", "کجاست؟", "آیا این است؟"], answer: 1 },
-            { question: "کدام کلمه برای سوال بله/خیر استفاده می‌شود؟", options: ["مَنْ", "مَا", "أَيْنَ", "هَلْ"], answer: 3 }
+            { question: "«مَنْ هَذَا؟» یعنی چه؟", options: ["این چیست؟", "این کیست؟", "کجاست؟", "مال کیست؟"], answer: 1 },
+            { question: "کدام کلمه است که در جواب آن از نعم/لا استفاده میشود؟", options: ["مَنْ", "مَا", "أَيْنَ", "هَلْ"], answer: 3 }
         ];
 
         const motivations = ["عالی بود! عالی پیش می‌ری.", "آفرین! هر قدم به موفقیت نزدیک‌تری.", "درسته! عربی خیلی راحته، نه؟", "باریکلا! ادامه بده.", "دقیقاً درست!", "کارت درسته!"];
@@ -796,7 +829,7 @@
                     <span style="font-weight: 700; color: var(--primary);">سوال ${currentQuestion + 1} از ${quizData.length}</span>
                     <span style="font-weight: 700; color: var(--success);">امتیاز: ${score}</span>
                 </div>
-                <div class="question" style="margin-bottom: 1.5rem;"><h3 style="font-size: 1.3rem;">${q.question}</h3></div>
+                <div class="question" style="margin-bottom: 1.5rem;"><h3>${q.question}</h3></div>
                 <div class="options" id="options-container">
                     ${q.options.map((opt, index) => `<button class="option" onclick="selectOption(${index})">${opt}</button>`).join('')}
                 </div>

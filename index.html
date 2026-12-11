@@ -691,7 +691,7 @@
 
     <footer>
         <p><strong>مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</strong></p>
-        <p>طراح سایت: عرفان ریاحی | دبیر: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
+        <p>طراح سایت: عرفان ریاحی | استاد راهنما: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
     </footer>
 
     <div class="modal-overlay" id="correctModal">
@@ -730,7 +730,7 @@
                     <div class="pdf-motivation" id="pdf-motivation-text"></div>
                     <div class="pdf-footer">
                         <p><strong>مدرسه شهید اژه‌ای یک، شهدای صفه اصفهان</strong></p>
-                        <p>طراح سایت: عرفان ریاحی | دبیر: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
+                        <p>طراح سایت: عرفان ریاحی | استاد راهنما: استاد ماندگاری | سال تحصیلی: ۱۴۰۵-۱۴۰۶</p>
                     </div>
                 </div>
             </div>
@@ -945,22 +945,6 @@
             document.body.removeChild(textarea);
         }
 
-        let isPlaying = false;
-        const audio = document.getElementById('bgMusic');
-        const icon = document.getElementById('musicIcon');
-        const musicBtn = document.getElementById('musicBtn');
-
-        function toggleMusic() {
-            if (isPlaying) {
-                audio.pause();
-                icon.innerText = "🎵";
-                musicBtn.classList.remove('playing');
-            } else {
-                audio.play().then(() => {
-                    icon.innerText = "⏸️";
-                    musicBtn.classList.add('playing');
-                }).catch(e => {
-                    alert("خطا در پخش آهنگ. مطمئن شوید فایل SONG.MP3 در پوشه قرار دارد.");
                 });
             }
             isPlaying = !isPlaying;
